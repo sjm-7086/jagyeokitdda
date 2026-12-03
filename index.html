@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>자격잇다</title>
+  <meta name="description" content="딱 맞춤 자격증을 추천해주는 앱">
+  <meta name="theme-color" content="#1B1F4B">
+  <meta name="application-name" content="자격잇다">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="자격잇다">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <script>
+    (function () {
+      var standalone =
+        (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+        window.navigator.standalone === true;
+      if (standalone) {
+        location.replace('https://jagyeokitda2-bevu6yug9ddizsownqg5ml.streamlit.app/');
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      --navy: #1B1F4B;
+      --accent: #0F6E62;
+      --accent-hover: #0B5A50;
+      --point: #F5B83D;
+      --bg: #F5F5F3;
+      --card: #FFFFFF;
+      --line: #E2E2DE;
+      --text: #1E2230;
+      --muted: #5E6472;
+      --radius: 14px;
+      --radius-lg: 20px;
+      --shadow: 0 1px 2px rgba(27, 31, 75, .06), 0 6px 16px rgba(27, 31, 75, .04);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      letter-spacing: -0.02em;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+    }
+    main {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 40px 28px 32px;
+      text-align: center;
+    }
+    .emblem {
+      display: block;
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 20px;
+      border-radius: 12px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+    .tagline {
+      margin: 0 0 28px;
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+    .open-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 16px 24px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      line-height: 1.3;
+    }
+    .open-btn:hover { background: var(--accent-hover); }
+    .open-btn:focus-visible {
+      outline: 3px solid var(--point);
+      outline-offset: 3px;
+    }
+    .hint {
+      margin: 24px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.65;
+      text-align: left;
+      word-break: keep-all;
+    }
+    .hint strong { color: var(--navy); font-weight: 700; }
+    footer {
+      margin-top: 24px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="emblem" src="logo.svg" width="72" height="72" alt="">
+    <h1>자격잇다</h1>
+    <p class="tagline">딱 맞춤 자격증을 추천해주는 앱</p>
+    <a class="open-btn" href="https://jagyeokitda2-bevu6yug9ddizsownqg5ml.streamlit.app/">앱 열기</a>
+    <p class="hint">휴대폰 홈 화면에 자격잇다 아이콘으로 넣으려면, 이 페이지를 <strong>Chrome</strong>으로 연 다음 오른쪽 위 메뉴에서 <strong>홈 화면에 추가</strong>를 눌러 주세요. 예전에 넣어 둔 Streamlit 아이콘이 있으면 길게 눌러 먼저 지워 주세요.</p>
+  </main>
+  <footer>이 페이지는 홈 화면 입구입니다. 앱은 이어서 열립니다.</footer>
+  <script>
+    if ("serviceWorker" in navigator) {
+      var standalone =
+        (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+        window.navigator.standalone === true;
+      if (!standalone) {
+        navigator.serviceWorker.register("./sw.js", { scope: "./" });
+      }
+    }
+  </script>
+</body>
+</html>
