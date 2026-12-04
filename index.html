@@ -119,6 +119,8 @@
       text-align: center;
     }
     .hint summary { cursor: pointer; color: var(--navy); font-weight: 650; }
+    .install-btn { margin-bottom: 12px; border: 0; cursor: pointer; font-family: inherit; }
+    .install-btn[hidden] { display: none; }
   </style>
 </head>
 <body>
@@ -126,10 +128,33 @@
     <img class="emblem" src="logo.svg" width="72" height="72" alt="">
     <h1>자격잇다</h1>
     <p class="tagline">딱 맞춤 자격증을 추천해주는 앱</p>
+    <button class="open-btn install-btn" id="install" type="button" hidden>자격잇다 설치</button>
     <a class="open-btn" href="https://jagyeokitda2-bevu6yug9ddizsownqg5ml.streamlit.app/">앱 열기</a>
-    <details class="hint"><summary>홈 화면에 추가하는 법</summary><p>휴대폰 홈 화면에 자격잇다 아이콘으로 넣으려면, 이 페이지를 <strong>Chrome</strong>으로 연 다음 오른쪽 위 메뉴에서 <strong>홈 화면에 추가</strong>를 눌러 주세요. 예전에 넣어 둔 Streamlit 아이콘이 있으면 길게 눌러 먼저 지워 주세요.</p></details>
+    <details class="hint" open>
+      <summary>자격잇다 로고로 홈 화면에 추가하는 법</summary>
+      <p><strong>이 페이지에서</strong> 설치하세요. Android Chrome은 메뉴 → <strong>홈 화면에 추가 → 설치</strong>, iPhone Safari는 공유 → <strong>홈 화면에 추가</strong>를 누르면 돼요.</p>
+      <p>이미 홈 화면에 Streamlit 아이콘이 있다면 그 아이콘을 제거한 뒤 이 페이지에서 설치하세요.</p>
+    </details>
   </main>
   <script>
+    const installButton = document.getElementById("install");
+    let installPrompt;
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      installPrompt = event;
+      installButton.hidden = false;
+    });
+    installButton.addEventListener("click", async () => {
+      if (!installPrompt) return;
+      const prompt = installPrompt;
+      installPrompt = null;
+      installButton.hidden = true;
+      await prompt.prompt();
+    });
+    window.addEventListener("appinstalled", () => {
+      installPrompt = null;
+      installButton.hidden = true;
+    });
     if ("serviceWorker" in navigator) {
       var standalone =
         (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
